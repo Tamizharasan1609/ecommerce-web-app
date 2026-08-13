@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimpleShop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">SimpleShop</div>
+    <nav>
+      <button data-view="catalog" class="nav-btn active">Shop</button>
+      <button data-view="cart" class="nav-btn">Cart (<span id="cart-count">0</span>)</button>
+      <button data-view="orders" class="nav-btn hidden-auth">My Orders</button>
+      <button data-view="admin" class="nav-btn hidden-admin">Admin</button>
+      <button data-view="auth" class="nav-btn hidden-guest">Login / Register</button>
+      <button id="logout-btn" class="nav-btn hidden-auth">Logout</button>
+      <span id="user-greeting" class="hidden-auth"></span>
+    </nav>
+  </header>
+
+  <main>
+    <!-- CATALOG VIEW -->
+    <section id="view-catalog" class="view active">
+      <h1>Product Catalog</h1>
+      <div id="product-grid" class="grid"></div>
+    </section>
+
+    <!-- CART VIEW -->
+    <section id="view-cart" class="view">
+      <h1>Your Cart</h1>
+      <div id="cart-items"></div>
+      <div id="cart-total"></div>
+      <button id="checkout-btn" class="primary-btn">Checkout</button>
+      <p id="checkout-message"></p>
+    </section>
+
+    <!-- ORDERS VIEW -->
+    <section id="view-orders" class="view">
+      <h1>My Orders</h1>
+      <div id="orders-list"></div>
+    </section>
+
+    <!-- AUTH VIEW -->
+    <section id="view-auth" class="view">
+      <div class="auth-forms">
+        <div class="auth-box">
+          <h2>Login</h2>
+          <form id="login-form">
+            <input type="email" id="login-email" placeholder="Email" required />
+            <input type="password" id="login-password" placeholder="Password" required />
+            <button type="submit" class="primary-btn">Login</button>
+          </form>
+          <p id="login-message" class="message"></p>
+        </div>
+        <div class="auth-box">
+          <h2>Register</h2>
+          <form id="register-form">
+            <input type="text" id="register-name" placeholder="Full Name" required />
+            <input type="email" id="register-email" placeholder="Email" required />
+            <input type="password" id="register-password" placeholder="Password" required />
+            <label class="checkbox-label">
+              <input type="checkbox" id="register-admin" />
+              Register as Admin (demo only)
+            </label>
+            <button type="submit" class="primary-btn">Register</button>
+          </form>
+          <p id="register-message" class="message"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="view-admin" class="view">
+      <h1>Admin Dashboard</h1>
+
+      <h2>Add Product</h2>
+      <form id="product-form" class="admin-form">
+        <input type="text" id="p-name" placeholder="Product name" required />
+        <input type="text" id="p-description" placeholder="Description" required />
+        <input type="number" id="p-price" placeholder="Price" step="0.01" required />
+        <input type="number" id="p-stock" placeholder="Stock" required />
+        <input type="text" id="p-category" placeholder="Category" />
+        <input type="text" id="p-image" placeholder="Image URL (optional)" />
+        <button type="submit" class="primary-btn">Add Product</button>
+      </form>
+      <p id="product-form-message" class="message"></p>
+
+      <h2>Manage Products</h2>
+      <div id="admin-product-list"></div>
+
+      <h2>All Orders</h2>
+      <div id="admin-orders-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
